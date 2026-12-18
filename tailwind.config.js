@@ -7,11 +7,16 @@ module.exports = {
 	theme: {
 		extend: {
 			fontFamily: {
-				main: 'Space Grotesk',
-				'space-mono': 'Space Mono',
+				sans: ['Helvetica', 'Arial', 'sans-serif'],
 			},
+			// The values live in styles/globals.css as CSS variables.
 			colors: {
-				blue: '#0BE0FD',
+				ground: 'var(--ground)',
+				surface: 'var(--surface)',
+				'surface-2': 'var(--surface-2)',
+				ink: 'var(--ink)',
+				muted: 'var(--muted)',
+				accent: 'var(--accent)',
 			},
 		},
 	},

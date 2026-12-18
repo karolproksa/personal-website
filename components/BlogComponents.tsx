@@ -16,44 +16,41 @@ interface ImgI {
 	alt: string
 }
 
+// The page's one h1. The components below keep their names; H1 to H3 render h2 to h4.
 const TITLE = ({ children }: TextI) => {
 	return (
-		<h1 className='text-blue font-main font-bold text-3xl md:text-5xl leading-tight my-8 max-w-2xl'>
+		<h1 className='article__title' data-load>
 			{children}
 		</h1>
+	)
+}
+
+const BYLINE = ({ children }: TextI) => {
+	return (
+		<p className='article__byline' data-load style={{ '--i': 2 } as React.CSSProperties}>
+			{children}
+		</p>
 	)
 }
 
 const H1 = ({ children }: TextI) => {
 	return (
-		<h1 className='text-white font-main font-bold text-2xl md:text-4xl leading-tight my-8 max-w-2xl'>
+		<h2 className='heading' data-enter>
 			{children}
-		</h1>
+		</h2>
 	)
 }
 
 const H2 = ({ children }: TextI) => {
-	return (
-		<h2 className='font-main font-semibold text-xl md:text-2xl leading-tight my-6 max-w-2xl'>
-			{children}
-		</h2>
-	)
+	return <h3 data-enter>{children}</h3>
 }
 
 const H3 = ({ children }: TextI) => {
-	return (
-		<h2 className='font-main font-medium text-white text-lg md:text-xl leading-tight my-4 max-w-2xl'>
-			{children}
-		</h2>
-	)
+	return <h4>{children}</h4>
 }
 
 const P = ({ children }: TextI) => {
-	return (
-		<p className='text-white/90 font-main font-regular text-base md:text-lg leading-relaxed my-4 max-w-2xl'>
-			{children}
-		</p>
-	)
+	return <p className='article__p'>{children}</p>
 }
 
 const I = ({ children }: TextI) => {
@@ -62,74 +59,64 @@ const I = ({ children }: TextI) => {
 
 const Q = ({ children }: TextI) => {
 	return (
-		<blockquote className='flex gap-6 '>
-			<div className='w-0.5 shrink-0 bg-gradient-to-t from-blue to-transparent'></div>
-			<p className='text-white italic font-main font-regular text-sm md:text-base leading-relaxed my-2'>
-				{children}
-			</p>
+		<blockquote className='article__quote'>
+			<p>{children}</p>
 		</blockquote>
 	)
 }
 
 const A = ({ children, href, externalHref }: LinkI) => {
+	if (href) {
+		return (
+			<Link href={href} className='link'>
+				{children}
+			</Link>
+		)
+	}
 	return (
-		<span className='text-green cursor-pointer w-auto font-main font-regular text-base md:text-lg leading-relaxed text-blue underline'>
-			{href && <Link href={href}>{children}</Link>}
-			{externalHref && (
-				<a href={externalHref} target='_blank' rel='noreferrer'>
-					{children}
-				</a>
-			)}
-		</span>
+		<a className='link' href={externalHref} target='_blank' rel='noreferrer'>
+			{children}
+		</a>
 	)
 }
 
 const IMG = ({ src, alt }: ImgI) => {
-	return <Image className='rounded-lg my-4' src={src} alt={alt} />
+	return (
+		<figure className='article__figure' data-enter='settle'>
+			<Image src={src} alt={alt} />
+		</figure>
+	)
 }
 
 const CODE = ({ children }: TextI) => {
 	return (
-		<>
-			<div className='w-full bg-neutral-900 rounded-t-lg p-4'>
-				<code className='font-space-mono text-neutral-200 w-full my-4'>
-					{children}
-				</code>
+		<div className='article__code'>
+			<div>
+				<code className='font-mono'>{children}</code>
 			</div>
-			<div
+			<button
+				type='button'
+				className='article__copy'
 				onClick={() =>
 					navigator.clipboard.writeText(children?.toString() || '')
 				}
-				className='cursor-pointer hover:text-blue transition duration-300 font-main w-full bg-neutral-800 px-4 py-2 rounded-b-lg'
 			>
 				COPY
-			</div>
-		</>
+			</button>
+		</div>
 	)
 }
 
 const INLINECODE = ({ children }: TextI) => {
-	return (
-		<code className='font-space-mono text-neutral-200 w-full px-1 text-sm bg-neutral-900 rounded-sm'>
-			{children}
-		</code>
-	)
+	return <code className='article__inline font-mono'>{children}</code>
 }
 
 const UL = ({ children }: TextI) => {
-	return (
-		<ul className='text-white font-main font-regular text-base md:text-lg leading-relaxed my-4 max-w-2xl'>
-			{children}
-		</ul>
-	)
+	return <ul className='article__list'>{children}</ul>
 }
 
 const LI = ({ children }: TextI) => {
-	return (
-		<li className='list-disc marker:text-blue ml-8'>
-			{children}
-		</li>
-	)
+	return <li>{children}</li>
 }
 
-export { TITLE, H1, H2, H3, P, I, Q, A, IMG, CODE, INLINECODE, UL, LI }
+export { TITLE, BYLINE, H1, H2, H3, P, I, Q, A, IMG, CODE, INLINECODE, UL, LI }

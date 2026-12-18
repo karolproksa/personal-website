@@ -1,7 +1,8 @@
 import React from 'react'
-import Navbar from '../../components/Navbar'
+import Head from 'next/head'
 import {
 	A,
+	BYLINE,
 	CODE,
 	H1,
 	H2,
@@ -28,9 +29,12 @@ import Img16 from '../../public/blog/using-llms-for-super-high-level-programming
 
 const UsingLlmsForSuperHighLevelProgramming = () => (
 	<>
-		<Navbar />
+		<Head>
+			<title>Using LLMs for Super High Level Programming · Karol Proksa</title>
+		</Head>
 		<Container>
 			<TITLE>{`Using LLMs for Super High Level Programming`}</TITLE>
+			<BYLINE>Karol Proksa, September '23</BYLINE>
 			<Q>
 				{`Thanks to Antoni Kiszka and kryptopaul for review and
 					feedback.`}
@@ -120,7 +124,7 @@ const UsingLlmsForSuperHighLevelProgramming = () => (
 				{`and run the same test. Now it turned out to be exactly 100% deterministic. I ran the test another 100 times to make sure it's not just luck, but this attempt also proved to be 100% deterministic.`}
 			</P>
 			<div className='w-full overflow-x-scroll'>
-				<table className='overflow-x-scrolltext-xs md:text-base w-full table-auto border-neutral-200 rounded-lg border-2 border-separate border-spacing-2 text-left'>
+				<table className='overflow-x-scrolltext-xs md:text-base w-full table-auto border-ink rounded-lg border-2 border-separate border-spacing-2 text-left'>
 					<thead>
 						<tr>
 							<th>Model</th>
@@ -321,7 +325,7 @@ const UsingLlmsForSuperHighLevelProgramming = () => (
 			<P>{`Because of that, there is a risk associated with using LLMs that way in production, where a user might convince it to act out of the ordinary. It is important to keep that in mind when implementing SHLP to production systems.`}</P>
 			<H1>Conclusion</H1>
 			<P>{`After conducting these experiments I started thinking if using SHLP was actually viable in the real world. When the operating costs of LLMs go down, will it actually be the main method for processing data and accessing a near-infinite database?`}</P>
-			<div className='font-main'>
+			<div>
 				<b>{`For now, we know that:`} </b>
 				<br />
 				<ul className='list-disc ml-4'>

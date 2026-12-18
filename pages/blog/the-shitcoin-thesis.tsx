@@ -1,7 +1,8 @@
 import React from "react"
-import Navbar from "../../components/Navbar"
+import Head from "next/head"
 import {
     A,
+    BYLINE,
     CODE,
     H1,
     H2,
@@ -25,10 +26,12 @@ import Container from "../../components/Container"
 
 const TheShitcoinThesis = () => (
     <>
-        <Navbar />
+        <Head>
+            <title>The Shitcoin Thesis · Karol Proksa</title>
+        </Head>
         <Container>
             <TITLE>{`The Shitcoin Thesis`}</TITLE>
-            <I>Karol Proksa, July '24</I>
+            <BYLINE>Karol Proksa, July '24</BYLINE>
             <H1>Introduction</H1>
             <P>
                 In the summer of 2024, shitcoins are one of the hottest topics
@@ -282,6 +285,7 @@ const TheShitcoinThesis = () => (
             <video
                 controls
                 src={"/blog/the-shitcoin-thesis/vid1.mp4"}
+                poster={"/blog/the-shitcoin-thesis/vid1-poster.jpg"}
                 autoPlay
                 muted
                 loop
